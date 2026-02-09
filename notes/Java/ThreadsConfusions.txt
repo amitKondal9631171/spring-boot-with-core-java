@@ -1,3 +1,18 @@
+Why locks are slow:
+
+    Each lock acquisition now involves:
+        Network call
+        Serialization: it converts parallel calls to sequential
+            Thread 1 → 1 ms
+            Thread 2 → 1 ms
+            Thread 3 → 1 ms
+            ...
+            Thread 8 → 1 ms
+            Total time ≈ 8 ms
+
+        Possible retries
+        Timeout handling
+
 
 volatile → visibility only (“everyone sees the latest value”) , not atomicity
 synchronized → mutual exclusion (“one at a time, please”) , atomicity
@@ -171,3 +186,98 @@ CompletableFuture<T> (Java 8 era)
             First-class
             Composable
             Part of the pipeline
+
+
+The old world: why threads were expensive
+    Traditional Java threads map 1:1 to OS threads.
+    An OS thread is heavy because it carries:
+    Native stack (often ~1 MB)
+    Kernel scheduling structures
+    Context-switch cost
+    Blocking = kernel involvement
+
+    So when you did this:
+        new Thread(() -> handleRequest()).start();
+        You weren’t just starting logic.
+        You were asking the OS:
+            “Please allocate memory, scheduling metadata, and kernel attention.”
+
+    That’s why:
+            1,000 threads = okay
+            10,000 threads = pain
+            100,000 threads = meltdown
+    Concurrency was scarce, so engineers learned to:
+            Pool threads
+            Use async callbacks
+            Write complex reactive code
+            Fear blocking calls
+    All defensive behavior.
+
+    Loom’s core idea (the mental flip)
+            Separate “unit of concurrency” from “unit of execution.”
+
+    Loom introduces virtual threads:
+            Managed by the JVM
+            Scheduled in user space
+            Mapped many-to-few onto OS threads
+
+What makes virtual threads cheap (the mechanics)
+
+    1️⃣ Stack is heap-based, not native
+            Traditional thread:
+                Stack allocated upfront (big, fixed)
+            Virtual thread:
+                Stack stored on the heap
+                Grows only when needed
+                Can be compacted by GC
+            Result:
+                Thousands of threads cost almost nothing
+                Millions become plausible
+        Memory stops being the bottleneck.
+
+    2️⃣ Blocking no longer blocks the OS thread
+        This is the breakthrough.
+        Old world:
+            socket.read() → OS thread blocks → wasted core
+
+        Loom world:
+                    Virtual thread blocks
+                    JVM parks it
+                    OS thread runs another virtual thread
+
+    Loom is not magic.
+        It does not:
+            Make CPUs faster
+            Remove locks
+            Fix shared-state contention
+            Solve bad algorithms
+
+    Where Loom shines the most
+        IO-heavy systems
+        Microservices
+        Request-per-task models
+        Legacy blocking APIs
+        Simple, synchronous codebases
+
+    Where it helps less:
+        CPU-bound workloads
+        Lock-heavy shared state
+        Poor batching strategies
+
+
+An OS thread is not just “a line of execution”. It carries baggage:
+    ~1 MB stack memory (sometimes more, depends on JVM flags)
+    Kernel scheduling metadata
+    Context-switch overhead
+    TLS (thread-local storage)
+    Native memory (not visible to GC)
+
+
+| Aspect                     | Java 17 | Java 21   |
+| -------------------------- | ------- | --------- |
+| Memory per blocked request | ~1 MB   | Few KB    |
+| Pod memory size            | 4–6 GB  | 2–3 GB    |
+| Pods per node              | Low     | High      |
+| Burst handling             | Poor    | Excellent |
+| Scaling cost               | High    | Lower     |
+| Failure blast radius       | Large   | Localized |

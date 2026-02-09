@@ -1,20 +1,28 @@
 package capgemini.collections.list.arraylist;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.*;
 
 public class Operations {
     public static void main(String[] args) {
         List<String> list = Arrays.asList("X", "Y", "Z");
 
-        ListIterator<String> it = list.listIterator(list.size());
-        while (it.hasPrevious()) {
-            System.out.println(it.previous());
-        }
 
-        while (it.hasNext()) {
-            System.out.println(it.next());
+        //List iterator is to traverse the list in backward and forward direction
+        Iterator<String> it = list.iterator();
+
+           /* while(it.hasNext()) {
+
+               // it.remove(); // list created is fixed size so, no structure change. Hence illegal exception here
+                System.out.println(list.size());
+            }*/
+
+
+        list =new ArrayList<>(list);
+        it = list.iterator();
+        while(it.hasNext()) {
+
+             it.remove(); // list created is fixed size so, no structure change. Hence illegal exception here
+            System.out.println(list.size());
         }
     }
 }

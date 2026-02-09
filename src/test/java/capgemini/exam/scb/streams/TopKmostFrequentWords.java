@@ -14,8 +14,7 @@ public class TopKmostFrequentWords {
 
         String para = "Java is great, and Java is powerful. Spring is Java based.";
 
-        Map<String, Long> collect = Arrays.asList(para.split(" "))
-                .stream()
+        Map<String, Long> collect = Arrays.stream(para.split(" "))
                 .collect(Collectors.groupingBy(values -> values, Collectors.counting()));
 
         //System.out.println(collect);

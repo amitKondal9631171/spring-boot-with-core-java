@@ -1,0 +1,30 @@
+
+Table structure:
+    STUDENT(id)
+    COURSE(id)
+    STUDENT_COURSE(student_id, course_id)
+
+
+Interview notes
+    Join table is mandatory
+    Avoid for complex domains
+    Prefer converting to two One-to-Many + join entity
+
+
+Why Student is the Owner
+    Same logic as earlier [Course is a independent entity]:
+        Owner = side that defines @JoinTable
+    Only owner updates the join table
+    Inverse side (mappedBy) is read-only
+
+    Hibernate rule:
+        “No JoinTable → No ownership”
+        Interview line:
+        “We choose the entity that controls the relationship lifecycle as the owning side.”
+
+
+❌ Avoid cascade = ALL in Many-to-Many
+@ManyToMany(cascade = CascadeType.ALL) // ❌ dangerous
+    Why?
+    Deleting one student deletes shared courses
+    Shared data must never cascade REMOVE

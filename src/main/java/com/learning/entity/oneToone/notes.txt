@@ -1,0 +1,4 @@
+Interview notes
+    @JoinColumn defines FK
+    Owning side is where the FK lives
+    Use sparingly; often a @ManyToOne is more flexible

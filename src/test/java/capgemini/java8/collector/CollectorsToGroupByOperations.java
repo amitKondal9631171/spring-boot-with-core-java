@@ -28,6 +28,22 @@ public class CollectorsToGroupByOperations {
                 );
         System.out.println(listOfEmployee);
 
+
+        //Group employees and map list only.
+        Map<String, List<Employee>> listObjects = empList.stream()
+                .collect(
+
+                        Collectors.groupingBy(
+
+                                Employee::getDepartment, //Group employees by department.
+                                Collectors.toList()
+
+                        )
+                );
+
+        System.out.println("Group by department & list objects: " + listObjects);
+
+
         //Group employees and map to their names only.
         Map<String, List<String>> namesByDept = empList.stream()
                 .collect(
@@ -54,7 +70,7 @@ public class CollectorsToGroupByOperations {
         Map<String, Double> avgDepSalary = empList.stream()
                 .collect(
                         Collectors.groupingBy(
-                                employee -> employee.getDepartment(), //Group employees by department.
+                                Employee::getDepartment, //Group employees by department.
                                 Collectors.averagingDouble(Employee::getSalary) //Average the salary.
                         )
                 );
@@ -63,7 +79,7 @@ public class CollectorsToGroupByOperations {
         Map<String, Long> countByDept = empList.stream()
                 .collect(
                         Collectors.groupingBy(
-                                employee -> employee.getDepartment(), //Group employees by department.
+                                Employee::getDepartment, //Group employees by department.
                                 Collectors.counting() //Count the number of records.
                         )
                 );

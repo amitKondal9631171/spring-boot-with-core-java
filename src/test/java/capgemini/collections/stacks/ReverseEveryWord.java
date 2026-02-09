@@ -10,10 +10,32 @@ public class ReverseEveryWord {
 
         usingStreams();
 
-        customLogic();
+        //customLogic();
 
     }
 
+    /**
+     * So if 5 words → 5 builders.
+     * Tiny temporary helpers.
+     * Born, do job, garbage collected.
+     * Short dramatic lives.
+      Is this bad?
+         In almost all real applications → no.
+     Reasons:
+         Objects are small.
+         JVM allocates them in young generation.
+         Cleanup is extremely fast.
+         JIT compiler is very good at optimizing such patterns.
+         Modern JVM eats this for breakfast.
+
+     “I’ll create ONE StringBuilder and reuse it.”
+         But streams can run in parallel.
+         Shared mutable object = race conditions
+
+        So lambda prefers stateless behavior.
+        Each iteration independent.
+
+     */
     private static void usingStreams(){
 
         String sentence = "Java Streams make code elegant";

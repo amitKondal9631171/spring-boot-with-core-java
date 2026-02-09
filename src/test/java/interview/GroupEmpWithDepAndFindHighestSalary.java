@@ -23,7 +23,16 @@ public class GroupEmpWithDepAndFindHighestSalary {
                 new Employee(9, "Pawan", "Engineering", 3000)
         );
 
-       Map<String, Optional<Employee>> filteredRecords = empList.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.maxBy(Comparator.comparing(Employee::getSalary))));
+       Map<String, Optional<Employee>> filteredRecords = empList.stream()
+               .collect(
+                       Collectors.groupingBy
+                               (
+                                       Employee::getDepartment,
+                                       Collectors.maxBy(
+                                               Comparator.comparing(Employee::getSalary)
+                                       )
+                               )
+               );
 
         filteredRecords.forEach((department, value) -> {
 

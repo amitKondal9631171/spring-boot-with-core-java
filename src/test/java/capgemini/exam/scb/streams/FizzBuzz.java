@@ -26,7 +26,10 @@ public class FizzBuzz {
                     String output="";
 
                     if(v%3==0) { output += "Fizz";}
-                    if(v%5==0) { output += "Buzz";}
+                    if(v%5==0) {
+
+                        output +=  output.length() > 1 ?  " Buzz" : "Buzz";
+                    }
 
                     output = output.isEmpty() ? String.valueOf(v) : output;
                     System.out.println(output);

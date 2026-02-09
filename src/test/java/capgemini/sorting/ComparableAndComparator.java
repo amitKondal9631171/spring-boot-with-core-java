@@ -23,7 +23,9 @@ public class ComparableAndComparator{
         System.out.println("=====Before Sorting=====");
         studentList.forEach(student -> System.out.println(student.getName()));
         System.out.println("========================");
+
         Collections.sort(studentList);
+
         System.out.println("=====After Comparable=====");
         studentList.forEach(student -> System.out.println(student.getName()));
         System.out.println("========================");
@@ -44,6 +46,8 @@ public class ComparableAndComparator{
         studentList.sort(comparatorDecreasing);
         studentList.forEach(student -> System.out.println(student.getName()));
         System.out.println("========================");
+
+        studentList.stream().sorted(comparatorDecreasing).forEach(stud -> System.out.println(stud.getName()));
 
     }
 }

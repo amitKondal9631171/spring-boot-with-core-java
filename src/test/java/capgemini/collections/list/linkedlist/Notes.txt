@@ -1,4 +1,5 @@
-LinkedList can be used as List, Queue and Stack because of how it is designed internally and the interfaces it implements.
+LinkedList can be used as List, Queue and Stack because of how it is designed internally and
+    the interfaces it implements.
 
 Let’s unpack slowly and clearly.
 
@@ -36,10 +37,8 @@ This is not accidental. Java designers intentionally made LinkedList flexible fo
     pointer to next node
 
     This allows:
-
-    Fast insertions/removals at the head and tail → O(1)
-
-    Allows traversal in both directions
+        Fast insertions/removals at the head and tail → O(1)
+        Allows traversal in both directions
 
 This flexibility is why it can behave differently depending on how you use it.
 

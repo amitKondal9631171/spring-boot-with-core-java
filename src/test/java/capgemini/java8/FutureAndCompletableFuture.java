@@ -20,9 +20,10 @@ public class FutureAndCompletableFuture {
 
                              return "Hello";
                         })
+
                         .thenApplyAsync(result -> {
                             System.out.println("ThenApplyAsync for concatenation Thread name: " + Thread.currentThread().getName());
-                            return result.toString() + " from CompletableFuture";
+                            return result.toLowerCase() + " from CompletableFuture";
                         })
 
                         .thenApplyAsync(v-> {

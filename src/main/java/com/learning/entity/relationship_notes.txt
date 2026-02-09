@@ -1,0 +1,42 @@
+
+
+| Relationship | Default Fetch |
+| ------------ | ------------- |
+| @OneToOne    | EAGER         |
+| @ManyToOne   | EAGER         |
+| @OneToMany   | LAZY          |
+| @ManyToMany  | LAZY          |
+
+Best practice:
+    Make everything LAZY unless you have a strong reason.
+
+
+| Cascade | Meaning                |
+| ------- | ---------------------- |
+| PERSIST | Save child with parent |
+| MERGE   | Update child           |
+| REMOVE  | Delete child           |
+| ALL     | Everything             |
+
+
+**
+Owning vs Inverse Side (Classic Trap)
+    Owning side → contains @JoinColumn
+    Inverse side → uses mappedBy
+    Only owning side updates FK
+
+
+1. What is the real difference?
+    The difference between owning side and inverse side is NOT conceptual.
+    It is operational.
+    Only the owning side controls the database foreign key.
+    That’s it. Everything else flows from this.
+
+2. Owning side (the side with @JoinColumn)
+    What it does
+        Contains the foreign key
+    Controls:
+        INSERT
+        UPDATE
+        FK value changes
+    Hibernate generates SQL only from this side

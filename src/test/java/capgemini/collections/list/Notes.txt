@@ -107,13 +107,14 @@ UnsupportedOperationException:
     Example
     You create a fixed-size or unmodifiable list, e.g.:
 
+    //We can't insert, remove or update.
     List<String> list = List.of("A", "B", "C"); // Immutable list
     list.add("D"); // Throws UnsupportedOperationException
 
 
     Or:
 
-    List<String> fixedList = Arrays.asList("X", "Y", "Z");
+    List<String> fixedList = Arrays.asList("X", "Y", "Z"); // with this we can update the value only. Can't insert or remove.
     fixedList.remove("X"); // UnsupportedOperationException (fixed-size)
 
 

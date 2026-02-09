@@ -13,7 +13,6 @@ import java.util.Date;
 import java.util.List;
 
 @Service
-@Transactional
 @Lazy
 public class StudentServiceImpl implements StudentService {
 
@@ -27,6 +26,9 @@ public class StudentServiceImpl implements StudentService {
         return studentRepository.isDbUp();
     }
 
+
+    @Transactional //read-write isolation
+    @Override
     public boolean addStudent(Student student){
         return studentRepository.addStudent(student);
     }
@@ -36,6 +38,7 @@ public class StudentServiceImpl implements StudentService {
         return false;
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Student fetchStudent(int studentId) {
         return null;

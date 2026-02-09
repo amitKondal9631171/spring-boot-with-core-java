@@ -28,7 +28,7 @@ public class CollectionSort {
         System.out.println(list);
 
         //increasing key
-        list = mapSet.stream().sorted(Map.Entry.comparingByKey((o1, o2) -> o1-o2)).toList();
+        list = mapSet.stream().sorted(Map.Entry.comparingByKey(Comparator.comparingInt(o -> o))).toList();
         System.out.println(list);
 
         list = mapSet.stream().sorted(Map.Entry.comparingByKey()).toList();

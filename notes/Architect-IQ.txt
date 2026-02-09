@@ -20,3 +20,102 @@ How do you ensure the team is following sound engineering practices ?
     How often is code released?
     How often is code deployed?
     Are they immediately fixing the issues?
+
+
+How Architect thinks:
+
+1. Problem Framing (Before Any Design Exists)
+    This is where architects earn their keep and most people skip.
+    An architect:
+        Translates vague business goals into technical constraints
+        Separates requirements from assumptions
+        Identifies what must never break (money, data, trust)
+    Key questions:
+        What problem are we really solving?
+        What happens if we’re wrong?
+        What is more expensive: latency, failure, or inconsistency?
+    Architects prevent teams from building the wrong thing correctly.
+
+2. System Design & Architecture Definition
+    Choose architecture style (monolith, modular monolith, microservices, event-driven)
+
+3. Non-Functional Requirements (NFRs) Ownership
+    Architect owns:
+            Scalability models
+            Availability targets
+            Latency budgets
+            Consistency guarantees
+            Security posture
+            Cost ceilings
+
+    Engineers implement features.
+    Architects protect system qualities.
+    If NFRs are not written down, the architect hasn’t done their job.
+
+4. Technology Selection & Standards
+    Selects languages, frameworks, messaging, databases
+
+Failure Design & Resilience Strategy
+    Architects assume failure is normal.
+
+    They design:
+            Retry strategies
+            Circuit breakers
+            Bulkheads
+            Timeouts
+            Graceful degradation
+            Disaster recovery
+
+
+When to opt below designs: monolith, modular monolith, microservices, event-driven
+
+1. Monolith
+    “One deployable, one runtime, one database.”
+     Opt for monolith when
+             Team size: 1–6 engineers
+             Product is new or evolving fast
+             Domain understanding is still fuzzy
+             Traffic is predictable or low **
+     Failure modes
+             God classes
+             No boundaries → spaghetti
+             Fear of touching code
+             Build times explode
+
+2. Modular Monolith
+    “One deployable, many well-defined modules.”
+    Opt for modular monolith when
+                Team size: 5–20 engineers
+                Domain is getting clearer
+
+    Failure modes
+            “Fake modules” with cross-imports everywhere
+            Shared database with no ownership
+            Lack of dependency rules
+
+3. Microservices
+    “Many independently deployable services.”
+
+    Opt for microservices when
+            Team size: 20+ engineers
+            Multiple teams need autonomy
+            Independent scaling is required
+    Failure modes
+            Chatty services
+            Distributed monolith
+            Shared databases
+            Cascading failures
+            Version hell
+
+4. Event-Driven Architecture
+    “Systems react to events instead of direct calls.”
+    Opt for event-driven when
+            You need loose coupling
+            Asynchronous workflows dominate
+            You need scalability via decoupling
+
+    Failure modes
+            Event soup
+            No ownership of events
+            Hidden dependencies
+            Replaying nightmares

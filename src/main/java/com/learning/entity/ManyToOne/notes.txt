@@ -1,0 +1,60 @@
+
+
+Table structure
+    EMPLOYEE(id, dept_id)
+    DEPARTMENT(id)
+
+Interview notes
+    Default fetch = EAGER (important!)
+    Usually change to:
+        @ManyToOne(fetch = FetchType.LAZY)
+        This is the safest and most used mapping
+
+
+why we need to create department first ?
+    Good catch. This question is exactly where interviewers are checking whether you understand data ownership vs data creation, not just annotations.
+    Short answer first, then the deeper why.
+        You don’t always need to create Department, but you must reference an existing one in a ManyToOne relationship.
+        Now let’s unpack that properly.
+        The core rule (database reality)
+        In Employee → Department (ManyToOne):
+        Department is independent / parent data
+        Employee is dependent / child data
+        The foreign key lives in employee.department_id
+    That means:
+        An employee cannot logically exist without pointing to a valid department.
+        Databases enforce this idea with foreign keys, even if you haven’t explicitly declared them.
+
+Why we create Department first
+    insert into departments (id,name) values (1,'Engineering');
+
+    Because Department is master data.
+    Think real life:
+        Departments are created rarely
+        (“Engineering”, “HR”, “Finance”)
+        Employees are created frequently
+
+    Example:
+
+    Department
+    └── Engineering (id = 1)
+        ├── Amit
+        ├── Rahul
+        └── Neha
+
+
+    If you try to save an employee with:
+            "departmentId": 999
+            and department 999 doesn’t exist → broken reference.
+            Hibernate is just being honest about reality.
+
+    Correct mental model (interview-friendly)
+            “Department is a reference entity.
+            Employee is a transactional entity.”
+            Transactional entities point to reference entities.
+            They don’t create them.
+
+A strong answer:
+    “Department is master data.
+    Employees reference it using a foreign key.
+    We create departments explicitly to avoid duplication and maintain consistency.”

@@ -31,4 +31,26 @@ Designing the Access Layer (Data Layer) of the web application?
 
 
 
+latency vs throughput:
+    Latency
+        Time taken for one request to complete.
+        “How long did this user wait?”
+        Measured in milliseconds or seconds.
 
+    Throughput
+         Amount of work done per unit time.
+        “How much work did the system finish per second/minute?”
+        Measured in RPS, TPS, messages/sec, jobs/hour.
+
+
+You can have ( How this is possible ):
+    Low latency, terrible throughput
+            Classic examples
+                    Synchronous DB writes with strict locking
+                    Single-threaded API servers
+    High throughput, awful latency
+    Below is the example when throughput is high and latency is awful because every time need to acquire lock.
+        acquire lock
+        for 100 items:
+            update shared state
+        release lock

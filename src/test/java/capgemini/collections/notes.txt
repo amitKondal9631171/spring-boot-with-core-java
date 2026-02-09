@@ -13,3 +13,17 @@ ArrayDeque Works
 | **Memory**        | More overhead (object for each node)    | Compact array structure      |
 | **Thread Safety** | No                                      | No                           |
 | **Usage**         | General-purpose list/queue              | High-performance stack/queue |
+
+
+
+Java iterators are fail-fast.
+    They are designed to scream early if the collection’s structure changes behind their back while iteration is in progress.
+        Not to be safe.
+        Not to be clever.
+        To be honest.
+
+    Structural modification means:
+        add
+        remove
+        clear
+        resize (for arrays / lists)

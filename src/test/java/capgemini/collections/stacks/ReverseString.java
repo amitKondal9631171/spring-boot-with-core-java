@@ -1,23 +1,18 @@
 package capgemini.collections.stacks;
 
-import java.util.Stack;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class ReverseString {
 
 
     public static void main(String[] args) {
         String input = "AmitimAm";
-        Stack<Character> stack = new Stack<>();
-        for(Character character : input.toCharArray()){
-            stack.push(character);
-        }
-        StringBuilder builder = new StringBuilder(input.length());
 
-        while(!stack.empty()){
-            builder.append(stack.pop());
-        }
 
-        System.out.println("Is Palindrome: "+builder.toString().equals(input));
-
+        String reverseString = IntStream.range(0, input.length())
+                .mapToObj(index -> String.valueOf(input.charAt(input.length() - 1 - index)))
+                .collect(Collectors.joining());
+        System.out.println(reverseString);
     }
 }

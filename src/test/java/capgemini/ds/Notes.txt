@@ -65,7 +65,7 @@ What is an Array?
     Array Disadvantages:
         Size is fixed
         Difficult to insert and delete
-        If capacity is more and occupancy less, most of the array gets wasted
+        *** If capacity is more and occupancy less, most of the array gets wasted ***
         Needs contiguous memory to get allocated
     Applications
         For storing information in a linear fashion

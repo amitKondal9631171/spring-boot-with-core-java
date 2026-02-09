@@ -1,5 +1,7 @@
 package capgemini.entities;
 
+import java.util.Objects;
+
 public class Employee {
 
     private Integer empId;
@@ -45,5 +47,19 @@ public class Employee {
 
     public void setSalary(Integer salary) {
         this.salary = salary;
+    }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Employee employee = (Employee) o;
+        return Objects.equals(empId, employee.empId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(empId);
     }
 }

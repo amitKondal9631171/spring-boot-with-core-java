@@ -45,9 +45,13 @@ public class EmployeeFrequencyAndSort {
                            employeeList.stream()
                                    .map(Employee::getFirstName)
                                    .collect(Collectors.joining(", "));
+
                    System.out.println("Department is: " + department + " \n Employees are : " + joinedNames);
-               }
-               );
+
+            }
+
+        );
 
     }
+
 }

@@ -20,7 +20,7 @@ public class ACNBController {
 
     private StudentService studentService;
 
-    @GetMapping("/testMultiThread")
+    @GetMapping(value = "/testMultiThread")
     public void processACNBRequest() throws InterruptedException, ExecutionException {
         Map<String, List<String>> information = new HashMap<>(2);
         List<String> tradeList = List.of("Trade Agreement 1", "Trade Agreement 2", "Trade Agreement 3", "Trade Agreement 4", "Trade Agreement 5",

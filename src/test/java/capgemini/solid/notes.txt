@@ -5,6 +5,7 @@
 
 2. Open/Closed Principle (OCP):
    Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification.
+   Strategy pattern
 
 3. Liskov Substitution Principle (LSP):
    Objects in a program should be replaceable with instances of their subtypes without altering the correctness of that program.
@@ -21,13 +22,18 @@
 
     class EngineeringCollege implements University {
         public void conductExams() { System.out.println("Engineering exams"); }
+
         public void manageSports() { /* Not needed but must implement */ }
+
         public void manageLibrary() { System.out.println("Engineering library"); }
+
         public void organizeCulturalEvents() { /* Not needed but must implement */ }
     }
     Problems:
         EngineeringCollege is forced to implement sports and cultural events even if it doesn’t care.
         Violates ISP → clients are forced to depend on methods they don't use.
 
-
+5. Dependency:
+    Use abstraction (abstract classes and interfaces) instead of concrete implementations.
+    It is used to achieve loose coupling
 

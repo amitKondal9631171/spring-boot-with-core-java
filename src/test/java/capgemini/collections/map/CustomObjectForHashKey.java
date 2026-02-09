@@ -23,6 +23,28 @@ public class CustomObjectForHashKey {
     }
 
 
+    //👉 Fields used in equals & hashCode should be immutable.
+    //  HashMap correctness depends on consistent equals and hashCode; keys should be immutable.
+    /**
+     * Because key should be based on stable identity.
+     * If you include name and someone updates it after insertion → hash changes → map loses track.
+     */
+
+    /**
+     *   @Override
+     *     public boolean equals(Object o) {
+     *         if (this == o) return true;
+     *         if (!(o instanceof Employee)) return false;
+     *         Employee that = (Employee) o;
+     *         return empId == that.empId;
+     *     }
+     *
+     *     @Override
+     *     public int hashCode() {
+     *         return Objects.hash(empId);
+     *     }
+     * @return
+     */
     public int hashCodeManual() {
         int result = 17;
         result = 31 * result + id;

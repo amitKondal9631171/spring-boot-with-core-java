@@ -11,7 +11,7 @@ public class ArrayOperations {
 
     public static void main(String[] args) {
 
-        Integer[] arr = {1, 2, 3, 4, 5};
+        Integer[] arr = {1, 20, 3, 4, 5};
 
 
         List<Integer> reverseArray = IntStream.range(0, arr.length)

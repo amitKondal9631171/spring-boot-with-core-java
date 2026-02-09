@@ -27,8 +27,10 @@ public class MinAndMaxLenghtStringFromArray {
 
         System.out.println(minStringWithLength);
 
+        Comparator<Integer> integerComparator = (int1, int2) -> Integer.compare(int2, int1);
+
         Map.Entry<Integer, String> maxStringWithLength = stringWithLength.entrySet().stream()
-                .max(Map.Entry.comparingByKey())
+                .max(Map.Entry.comparingByKey(integerComparator))
                 .orElseThrow();
 
         System.out.println(maxStringWithLength);
@@ -53,6 +55,7 @@ public class MinAndMaxLenghtStringFromArray {
                         return null;
                 })
                 .filter(Objects::nonNull)
+                //.skip(4)
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue

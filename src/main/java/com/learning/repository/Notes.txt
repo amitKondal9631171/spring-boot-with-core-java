@@ -1,0 +1,125 @@
+The rule architects actually follow
+    Service layer → defines business transactions
+    Repository layer → executes data operations
+    Controller layer → never transactional
+
+Transactions belong where intent lives, not where SQL lives.
+
+If we trying to persist object without @Transaction:
+    javax.persistence.TransactionRequiredException: No EntityManager with actual transaction available for current thread - cannot reliably process 'persist' call
+
+    So,
+        Put @Transactional at the service layer.
+        It means, “Everything that happens inside this method boundary is one atomic unit of work.”
+        Why the service layer is the correct home
+                    A service method typically does this:
+                    Validate business rules
+                    Load multiple entities
+                    Change their state
+                    Possibly call other services
+                    Persist results
+            All of that must either:
+                succeed together, or
+                fail together
+
+Why class-level can be dangerous
+    Hidden transactions
+        New methods silently become transactional. **
+        Reads accidentally hold write locks. **
+
+    Mixed responsibilities
+        One method needs readOnly = true
+        Another needs REQUIRES_NEW
+        Class-level forces override noise
+
+    @Transactional
+    public class OrderService {
+
+        @Transactional(readOnly = true) // override required
+        public Order find() { ... }
+    }
+
+    @Transactional
+    public void placeOrder() {
+        validate();     // inside TX
+        saveOrder();    // inside TX
+        chargePayment(); // inside TX
+    } // ← transaction commits or rolls back HERE
+
+Intent means:
+    “What business action must be atomic?”
+    Example intent:
+        “Place an order”
+        “Transfer money”
+        “Approve a loan”
+
+@Service
+public class OrderService {
+
+    @Transactional
+    public void outer() {
+        inner(); // 🚨
+    }
+
+    @Transactional
+    public void inner() { }
+}
+
+What you think happens:
+    outer → TX
+    inner → new TX or same TX
+    What actually happens:
+    proxy.outer() → transaction starts
+    └── target.outer()
+            └── target.inner()  // NO PROXY
+    transaction ends
+
+    inner() is called inside the same object, *** not via the proxy ***
+
+    So:
+            no new transaction
+            no propagation
+            no warning
+            just wrong assumptions
+            This single detail explains countless production bugs.
+
+Bonus senior detail (interview gold)
+    Spring transactions are:
+        proxy-based
+        method-boundary scoped
+        Which means:
+            internal method calls don’t start new transactions
+            @Transactional on private methods does nothing
+        Understanding this explains 90% of “why didn’t rollback happen?” bugs.
+
+A phantom bug is a bug that:
+    Cannot be reproduced reliably
+    Disappears under debugging, logging, or retries
+    Appears only in production or under load
+    Looks like “the system is lying”
+
+
+Isolation answers one question:
+    While my transaction is running, what kinds of changes made by other transactions am I allowed to see?
+    It controls visibility of data under concurrency (meaning when multiple operations are happening).
+
+    The four ANSI isolation levels (from weakest → strongest)
+        1. READ_UNCOMMITTED (Dirty Read)
+            This is the lowest level. A transaction can read data that has been modified by another transaction but not yet committed.
+            Example: User A starts a transaction to transfer $100 to User B. User A’s balance drops. Before User A clicks "Confirm," User B views their balance and sees the extra $100. If User A cancels the transfer, User B saw money that never actually existed.
+            Usecase: Used for telemetry or log processing where speed is critical and absolute accuracy per second is not required.
+        2. READ_COMMITTED (Non-Repeatable Read)
+            A transaction can only read data that has been already committed. This is the default for most databases (like PostgreSQL and SQL Server).
+            Example: User A reads their balance and sees $500. While User A's session is still open, User B (a subscription service) deducts $50 and commits. If User A refreshes the balance within the same transaction, they now see $450. The value changed mid-transaction.
+            Usecase: General business applications where you need to ensure you never read "fake" (uncommitted) data.
+        3. REPEATABLE_READ (Phantom Read)
+            This level guarantees that if you read a row once, you will get the same value every time you read it again during that transaction.
+            Example: User A reads their balance ($500). Even if User B deducts $50 and commits, User A will continue to see $500 until they finish their transaction.
+            The "Phantom" Problem: While the value of the row is locked, new rows can still appear. If User A queries "total number of transactions," they might see 5. If User B adds a new transaction, User A might see 6 if they run the count again.
+            Usecase: Financial reporting where you need a consistent "snapshot" of specific account balances to perform calculations.
+
+
+
+
+
+

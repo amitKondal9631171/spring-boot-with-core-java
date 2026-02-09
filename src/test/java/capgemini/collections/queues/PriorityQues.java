@@ -1,7 +1,10 @@
 package capgemini.collections.queues;
 
-import java.util.PriorityQueue;
-import java.util.Queue;
+import capgemini.entities.Employee;
+import capgemini.java8.streams.Constants;
+import org.apache.logging.log4j.util.PropertySource;
+
+import java.util.*;
 
 /*
     What is Heap?
@@ -33,20 +36,37 @@ public class PriorityQues {
 
     public static void main(String[] args) {
         /*
-             * Here, we have created a priority queue without any arguments. In this case,
-             * the head of the priority queue is the smallest element of the queue.
-             * And elements are removed in ascending order from the queue.
+             Queue processes elements in insertion order.
+             PriorityQueue processes based on comparator-defined priority.
          */
         // Creating a priority queue by passing comparator
-        Queue<Integer> numbers1 = new PriorityQueue<>( );
-        numbers1.add(4);
-        numbers1.add(1);
-        numbers1.add(6);
-        numbers1.add(2);
 
-        for(int value : numbers1){
-            System.out.println("Queue elements: " + value);
-        }
+        List<Employee> empList = Constants.empList;
 
+        /**
+         * Add → O(1)
+         * Remove → O(1)
+         */
+        Queue<Employee> queue = new LinkedList<>();
+        queue.add(empList.get(1));
+        queue.add(empList.get(0));
+        queue.add(empList.get(2));
+
+        System.out.println("Queue response: " + Objects.requireNonNull(queue.poll()).getEmpId());
+
+
+        Comparator<Employee> comparator = (e1, e2) -> Integer.compare(e2.getEmpId() , e1.getEmpId());
+
+        /**
+         * Add → O(log n)
+         * Remove top → O(log n)
+         * Peek → O(1)
+         */
+        Queue<Employee> priorityQueue = new PriorityQueue<>( comparator );
+        priorityQueue.add(empList.get(1));
+        priorityQueue.add(empList.get(0));
+        priorityQueue.add(empList.get(2));
+
+        System.out.println("Priority queue: " + Objects.requireNonNull(priorityQueue.poll()).getEmpId());
     }
 }

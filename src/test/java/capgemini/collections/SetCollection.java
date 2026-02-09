@@ -7,6 +7,25 @@ import java.util.TreeSet;
 
 public class SetCollection {
 
+    /**
+
+      How does it decide “same or different”?
+
+          Two-step verification. Airport security level.
+
+         * Step 1 → hashCode()
+             It calculates a number from the object.
+            This number decides which bucket (location) to look in.
+             If hash codes are different → objects are definitely different → insert.
+            If hash codes are same → could be same, could be coincidence → go to step 2.
+
+         * Step 2 → equals()
+             Now it compares actual content.
+             If equals() returns true → duplicate → reject.
+             If false → new element → insert in same bucket.
+
+     * @param args
+     */
     public static void main(String[] args) {
 
         //Does not maintain insertion order or sorting

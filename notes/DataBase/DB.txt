@@ -83,6 +83,14 @@ ACID:
           ✅ Locks held → pessimistic → lock exceptions.
 
 
+            | Aspect       | Optimistic     | Pessimistic        |
+            | ------------ | -------------- | ------------------ |
+            | Lock timing  | At commit      | At read            |
+            | DB locks     | No (initially) | Yes                |
+            | Throughput   | High           | Lower              |
+            | Failure mode | Exception      | Waiting / deadlock |
+            | Best for     | Rare conflicts | Frequent conflicts |
+
     Real-World Decision
             Optimistic Locking →
                 Microservices, SaaS apps, shopping cart updates, profile changes.

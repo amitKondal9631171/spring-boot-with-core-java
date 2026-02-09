@@ -219,11 +219,12 @@ Project Loom is one of those rare Java changes that quietly rewires your mental 
 Before Loom: why blocking was expensive
     Classic Java threads (now called platform threads) map roughly 1:1 to OS threads.
 
-If a platform thread blocks:
-    the OS thread blocks
-    memory is tied up (stack ~1–2 MB)
-    context switches are expensive
-    scalability collapses around ~1–2k threads
+Why locking is expensive:
+    If a platform thread blocks:
+        the OS thread blocks
+        memory is tied up (stack ~1–2 MB)
+        context switches are expensive
+        scalability collapses around ~1–2k threads
 
 So we invented:
     async callbacks
@@ -243,3 +244,15 @@ Think of it as:
 
 
 
+| Feature                  | Future                         | CompletableFuture                     |
+| ------------------------ | ------------------------------ | ------------------------------------- |
+| Introduced               | Java 5                         | Java 8                                |
+| Nature                   | Placeholder for result         | Placeholder + workflow engine         |
+| Getting result           | `get()` (blocking)             | Non-blocking callbacks or `get()`     |
+| Chaining tasks           | ❌ Hard / manual                | ✅ `thenApply`, `thenCompose`, etc.    |
+| Combine multiple futures | ❌ Painful                      | ✅ `thenCombine`, `allOf`, `anyOf`     |
+| Error handling           | Basic via try/catch on `get()` | Rich: `exceptionally`, `handle`, etc. |
+| Manual completion        | ❌                              | ✅ `complete`, `completeExceptionally` |
+| Functional style         | ❌                              | ✅                                     |
+| Reactive/event driven    | ❌                              | ✅                                     |
+| Typical usage today      | Legacy/simple async            | Modern async pipelines                |

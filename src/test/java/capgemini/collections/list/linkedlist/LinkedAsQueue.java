@@ -1,11 +1,12 @@
 package capgemini.collections.list.linkedlist;
 
 import java.util.LinkedList;
+import java.util.Queue;
 
 public class LinkedAsQueue {
 
     public static void main(String[] args) {
-        LinkedList<Integer> queue = new LinkedList<Integer>();
+        Queue<Integer> queue = new LinkedList<Integer>();
         queue.add(10);
         queue.offer(20);
         queue.offer(30);
