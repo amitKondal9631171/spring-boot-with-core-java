@@ -19,11 +19,9 @@ public class TopKmostFrequentWords {
 
         //System.out.println(collect);
 
+
         collect.entrySet().stream()
-                .sorted((a, b) -> {
-                    int cmp = Long.compare(b.getValue(), a.getValue());
-                    return cmp == 0 ? a.getKey().compareTo(b.getKey()) : cmp;
-                })
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(2)
                 .map(Map.Entry::getKey)
                 .forEach(System.out::println);

@@ -22,13 +22,15 @@ public class FindAnyOrFirst {
          */
         Employee ds = empList.stream().findAny().orElse(null);//ifPresent(System.out::println);
 
+        String optionalMapOperation = empList.stream().findAny().map(Employee::getFirstName).orElse(null);
 
+        System.out.println("Optional Map operation: " + optionalMapOperation);
         /**
          * Always returns the first element in the stream (in encounter order).
          * Deterministic → if you run it twice on the same data, you’ll always get the same result.
          * In a parallel stream, it has to coordinate across multiple threads to ensure the first element in encounter order is returned. This means more synchronization overhead.
          */
-        empList.stream().findFirst().ifPresent(System.out::println);
+        empList.stream().findFirst().ifPresent(v -> System.out.println(v.getFirstName()));
 
 
     }

@@ -36,19 +36,13 @@ public class OptionalOperation {
         Optional<String> optionalInteger = Optional.ofNullable(obj.getSomeValue());
 
         //If want to operate only on present value
-        optionalInteger.ifPresent(System.out::println);
+        String result = optionalInteger.map("added "::concat).orElse(null);
+        System.out.println(result);
 
         //If want to operate on absence of value
         String elseValue = optionalInteger.orElse("Else value");
 
-        System.out.println(elseValue);
-        //If want to operate on both if else
-        if(optionalInteger.isPresent()){
-            String result = optionalInteger.get();
-            System.out.println(result);
-        }else{
-            System.out.println("add else implementation");
-        }
+
 
         Runnable runnable = () -> System.out.println("Value not present");
         //Optional way of if else

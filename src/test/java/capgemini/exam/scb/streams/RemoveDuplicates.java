@@ -1,14 +1,19 @@
 package capgemini.exam.scb.streams;
 
-import java.util.stream.IntStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 
 public class RemoveDuplicates {
 
-    public static void main(String[] args) {
-        int[] arr = {1,2,3,2,5,2,3,8,9,10};
+    public static void main(String[] args) throws IOException {
+        String path = "C:\\Users\\Amit Kondal\\Desktop\\TableList.txt";
 
-        IntStream.of(arr)
-                .distinct()
-                .forEach(System.out::println);
+        try (Stream<String> lines = Files.lines(Path.of(path))) {
+            lines.filter(name -> !name.matches("^mz_[0-9a-f]+_.+"))
+                    .sorted()
+                    .forEach(System.out::println);
+        }
     }
 }

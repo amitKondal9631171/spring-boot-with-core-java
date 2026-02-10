@@ -2,10 +2,10 @@ package capgemini.java8.terminal;
 
 import capgemini.entities.Employee;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class ReductionOperation {
     static List<Employee> empList = Arrays.asList(
@@ -38,5 +38,11 @@ public class ReductionOperation {
         System.out.println(sentence);
 
 
+        Map<String, Long> employeeLongMap = empList.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()))
+                .entrySet().stream().sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (v1,v2) -> v1, LinkedHashMap::new));
+
+        System.out.println(employeeLongMap);
     }
 }

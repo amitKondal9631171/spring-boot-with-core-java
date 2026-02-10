@@ -7,7 +7,9 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 /**
- * What is PriorityQueue in Java? (answer)
+ * In java == priority queue
+ * In DS == Heap
+ * What is PriorityQueue or Heap in Java? (answer)
  * A data structure that always keeps the highest or lowest element at the head so that you can
  * access or remove it in constant time
  */
